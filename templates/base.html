@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>MusiActu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="logo">MUSIACTU</div>
+
+    <nav>
+        <a class="active" href="{{ url_for('main.accueil') }}">♫ Concerts</a>
+       <a href="{{ url_for('actualites.toutes') }}">Actualités</a>
+       <a href="{{ url_for('admin.dashboard') }}"
+   class="{% if request.path.startswith('/admin') %}active{% endif %}">
+   Administration
+</a>
+    </nav>
+</header>
+
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

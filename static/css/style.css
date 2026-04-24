@@ -1,0 +1,233 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1f2933;
+}
+
+/* HEADER */
+.topbar {
+    height: 88px;
+    display: flex;
+    align-items: center;
+    padding: 0 55px;
+    border-bottom: 1px solid #ddd;
+    gap: 80px;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: 800;
+    color: #55a64b;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    padding: 33px 18px;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 3px solid transparent;
+}
+
+nav a.active {
+    color: #55a64b;
+    border-bottom-color: #55a64b;
+}
+
+/* GLOBAL */
+.container {
+    width: 92%;
+    margin: 35px auto;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+.subtitle {
+    color: #555;
+}
+
+.back-link {
+    color: #55a64b;
+    text-decoration: underline;
+}
+
+/* FILTRE */
+.filter-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 150px auto auto;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-bar input,
+.filter-bar button,
+.filter-bar a {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* ZONE */
+.card-zone {
+    border: 1px solid #ddd;
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+/* CARTES CARRÉES */
+.concert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 260px));
+    gap: 22px;
+}
+
+.concert-card {
+    border: 1px solid #ddd;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.concert-card:hover {
+    transform: scale(1.03);
+}
+
+.concert-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    position: relative;
+    background: #eee;
+}
+
+.concert-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.date-badge {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: #e4f7dd;
+    color: #244c21;
+    padding: 7px 11px;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.concert-content {
+    padding: 16px;
+}
+
+.concert-content h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+.location {
+    color: gray;
+}
+
+.desc {
+    color: #666;
+}
+
+.btn-details {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #eefbea;
+    border: 1px solid #7fc875;
+    color: #244c21;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    .topbar {
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 10px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        padding: 12px 8px;
+    }
+
+    .filter-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .concert-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.admin-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    border: 1px solid #ddd;
+    border-left: 5px solid #55a64b;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fff;
+}
+
+.admin-left strong {
+    font-size: 16px;
+}
+
+.admin-left span {
+    color: #666;
+    margin-left: 6px;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-edit {
+    padding: 6px 12px;
+    background: #eefbea;
+    border: 1px solid #7fc875;
+    color: #244c21;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.btn-delete {
+    padding: 6px 12px;
+    background: #ffe0e0;
+    border: 1px solid #ff6b6b;
+    color: red;
+    border-radius: 6px;
+    text-decoration: none;
+}

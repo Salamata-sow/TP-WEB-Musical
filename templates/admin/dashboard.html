@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Administration</h1>
+
+<a class="btn-details" href="{{ url_for('admin.ajouter_concert') }}">
+    Ajouter un concert
+</a>
+
+<section class="card-zone" style="margin-top: 25px;">
+
+    {% for concert in concerts %}
+        <div class="admin-item">
+
+            <div class="admin-left">
+                <strong>{{ concert.titre }}</strong>
+                <span>— {{ concert.lieu }} — {{ concert.date_concert.strftime('%d/%m/%Y') }}</span>
+            </div>
+
+            <div class="admin-actions">
+
+                <a class="btn-edit"
+                   href="{{ url_for('admin.modifier_concert', id=concert.id) }}">
+                    Modifier
+                </a>
+
+                <a class="btn-delete"
+                   href="{{ url_for('admin.supprimer_concert', id=concert.id) }}"
+                   onclick="return confirm('Voulez-vous vraiment supprimer ce concert ?')">
+                    Supprimer
+                </a>
+
+            </div>
+
+        </div>
+    {% endfor %}
+
+</section>
+
+{% endblock %}

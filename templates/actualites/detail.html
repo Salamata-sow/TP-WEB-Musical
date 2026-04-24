@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>{{ actualite.titre }}</h1>
+
+<div class="detail-image">
+    <img src="{{ actualite.image }}" class="detail-img">
+</div>
+
+<p class="desc-detail">
+    {{ actualite.contenu }}
+</p>
+
+{% endblock %}

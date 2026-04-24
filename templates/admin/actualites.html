@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Ajouter une actualité</h1>
+
+<section class="card-zone">
+    <form method="POST" class="admin-form">
+        {{ form.hidden_tag() }}
+
+        {{ form.titre(placeholder="Titre") }}
+
+        {{ form.contenu(rows=5, placeholder="Contenu") }}
+
+        {{ form.date_publication() }}
+
+        {{ form.image(placeholder="Image (URL ou base64)") }}
+
+        {{ form.genre(placeholder="Genre (Rap, Afro...)") }}
+
+        {{ form.type_actu(placeholder="Type (Concert, News...)") }}
+
+        {{ form.submit(class="btn-details") }}
+    </form>
+</section>
+
+{% endblock %}

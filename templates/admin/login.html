@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Connexion Administration</h1>
+
+<section class="card-zone">
+    <form method="POST" class="admin-form">
+        {{ form.hidden_tag() }}
+
+        {{ form.username(placeholder="Nom d'utilisateur") }}
+
+        {{ form.password(placeholder="Mot de passe") }}
+
+        {{ form.submit(class="btn-details") }}
+    </form>
+</section>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+    {% if form.titre.data %}
+        Modifier un concert
+    {% else %}
+        Ajouter un concert
+    {% endif %}
+</h1>
+
+<section class="card-zone">
+    <form method="POST" class="admin-form">
+        {{ form.hidden_tag() }}
+
+        {{ form.titre(placeholder="Titre du concert") }}
+        {{ form.description(placeholder="Description") }}
+        {{ form.lieu(placeholder="Lieu") }}
+        {{ form.date_concert() }}
+        {{ form.places_total(placeholder="Nombre de places") }}
+        {{ form.photo(placeholder="Coller ici l'image en base64", rows="4") }}
+
+        {{ form.submit(class="btn-details") }}
+    </form>
+</section>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<a class="back-link" href="#">‹ Concerts</a>
+
+<div style="margin-bottom:20px;">
+    <a class="btn-details" href="{{ url_for('main.accueil') }}">À venir</a>
+    <a class="btn-details" href="{{ url_for('main.concerts_passes') }}">Passés</a>
+</div>
+
+<h1>{{ titre }}</h1>
+<p class="subtitle">Découvrez les concerts de la région.</p>
+
+<form method="GET" class="filter-bar">
+    <input type="text" name="recherche" placeholder="Rechercher un concert">
+    <input type="text" name="lieu" placeholder="Lieu">
+    <input type="date" name="date">
+
+    <button type="submit">Filtrer</button>
+    <a href="{{ url_for('main.accueil') }}">Réinitialiser</a>
+</form>
+
+<section class="card-zone">
+    <div class="concert-grid">
+
+        {% for concert in concerts %}
+            <article class="concert-card">
+
+                <div class="concert-image">
+                    <img src="{{ concert.photo }}" class="concert-img">
+                    <span class="date-badge">
+                        📅 {{ concert.date_concert.strftime('%d/%m') }}
+                    </span>
+                </div>
+
+                <div class="concert-content">
+                    <h3>{{ concert.titre }}</h3>
+                    <p class="location">📍 {{ concert.lieu }}</p>
+                    <p class="desc">{{ concert.description[:70] }}...</p>
+
+                    <a class="btn-details" href="{{ url_for('concerts.detail', id=concert.id) }}">
+                        Voir détails ›
+                    </a>
+                </div>
+
+            </article>
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

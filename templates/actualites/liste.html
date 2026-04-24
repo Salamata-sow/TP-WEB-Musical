@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="margin-bottom:20px;">
+    <a class="btn-details" href="{{ url_for('actualites.toutes') }}">Tout</a>
+    <a class="btn-details" href="{{ url_for('actualites.par_genre', genre='rock') }}">Rock</a>
+    <a class="btn-details" href="{{ url_for('actualites.par_genre', genre='afro') }}">Afro</a>
+    <a class="btn-details" href="{{ url_for('actualites.par_genre', genre='rap') }}">Rap</a>
+</div>
+
+<h1>{{ titre }}</h1>
+
+<div class="concert-grid">
+
+    {% for act in actualites %}
+        <div class="concert-card">
+
+            <div class="concert-image">
+                <img src="{{ act.image }}" class="concert-img">
+            </div>
+
+            <div class="concert-content">
+                <h3>{{ act.titre }}</h3>
+                <p class="desc">{{ act.contenu[:100] }}...</p>
+            </div>
+
+        </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
